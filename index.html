@@ -296,7 +296,7 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
 @media (max-width:1240px){.nav a[href="#recomendados"]{display:none}}
 
 
-/* ===== Navidad (1 dic - 6 ene) ===== */
+/* ===== Navidad (28 nov - 6 ene) ===== */
 .xm-on .leaves{display:none}
 .xm-lights{position:relative;height:34px;overflow:hidden;pointer-events:none;background:var(--ink);border-bottom:1px solid var(--line)}
 .xm-lights svg{display:block;width:100%;height:34px}
@@ -443,7 +443,7 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
         <details class="bases">
           <summary>Bases de la promoción</summary>
           <ul>
-            <li>Promoción de SCS25 UNIVERSAL, S.L. (Urban Beauty Granollers), del 1 de diciembre de 2026 al 6 de enero de 2027.</li>
+            <li>Promoción de SCS25 UNIVERSAL, S.L. (Urban Beauty Granollers), del 28 de noviembre de 2026 al 6 de enero de 2027.</li>
             <li><b>Probabilidad de cada premio en cada tirada:</b> 5 % de descuento, 45 %; 10 % de descuento, 45 %; masaje capilar, 6 %; tratamiento capilar, 3 %; corte de regalo, 1 %.</li>
             <li>Una tirada y un premio por persona. Para canjearlo, enseña el código en el salón antes de empezar el servicio.</li>
             <li>Los descuentos se aplican a un servicio de una cita. El masaje y el tratamiento se hacen durante una cita con otro servicio. El corte de regalo es un corte con lavado.</li>
@@ -778,7 +778,7 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
   // Decoración de Halloween y Castanyada: solo del 1 de octubre al 2 de noviembre (hora de Madrid)
   var d;try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',month:'numeric',day:'numeric'}).formatToParts(new Date());d={m:+p.find(function(x){return x.type==='month'}).value,d:+p.find(function(x){return x.type==='day'}).value}}catch(e){var n=new Date();d={m:n.getMonth()+1,d:n.getDate()}}
   if(/[?&]navidad=1/.test(location.search))d={m:12,d:1};
-  if(d.m===11&&d.d>=3){
+  if(d.m===11&&d.d>=3&&d.d<28){
     // Pre-Navidad (noviembre): luces cálidas discretas y cinta de reserva. Diciembre: modo Navidad.
     var host=document.querySelector('.hero');
     if(host){host.classList.add('hw-host');var box=document.createElement('div');box.className='hw';box.setAttribute('aria-hidden','true');
@@ -789,7 +789,7 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
     if(m){var rb=document.createElement('p');rb.className='hw-ribbon';rb.innerHTML='✨ Diciembre se llena en noviembre · <a href="#navidad" style="color:inherit;font-weight:500">Prepara tu cabello para Navidad</a>';m.insertBefore(rb,m.firstChild);}
     return;
   }
-  if(d.m===12||(d.m===1&&d.d<=6)){
+  if((d.m===11&&d.d>=28)||d.m===12||(d.m===1&&d.d<=6)){
     document.documentElement.classList.add('xm-on');
     // cinta y luces
     var m2=document.getElementById('inicio');
