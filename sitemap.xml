@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://urbanbeautygranollers.es/</loc><lastmod>2026-10-20</lastmod><priority>1.0</priority></url>
-  <url><loc>https://urbanbeautygranollers.es/aviso-legal.html</loc><lastmod>2026-10-17</lastmod><priority>0.2</priority></url>
-  <url><loc>https://urbanbeautygranollers.es/privacidad.html</loc><lastmod>2026-10-17</lastmod><priority>0.2</priority></url>
-  <url><loc>https://urbanbeautygranollers.es/cookies.html</loc><lastmod>2026-10-17</lastmod><priority>0.2</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://urbanbeautygranollers.es/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://urbanbeautygranollers.es/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://urbanbeautygranollers.es/ca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbanbeautygranollers.es/"/>
+  </url>
+  <url><loc>https://urbanbeautygranollers.es/ca/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://urbanbeautygranollers.es/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://urbanbeautygranollers.es/ca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://urbanbeautygranollers.es/"/>
+  </url>
+  <url><loc>https://urbanbeautygranollers.es/balayage-granollers.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/mechas-granollers.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/color-granollers.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/keratina-granollers.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/corte-chico-granollers.html</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/consejos/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/consejos/cuidar-balayage-y-mechas-en-casa.html</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/consejos/elegir-color-de-pelo-para-navidad.html</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/aviso-legal.html</loc><lastmod>2026-12-05</lastmod><priority>0.2</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/privacidad.html</loc><lastmod>2026-12-05</lastmod><priority>0.2</priority></url>
+  <url><loc>https://urbanbeautygranollers.es/cookies.html</loc><lastmod>2026-12-05</lastmod><priority>0.2</priority></url>
 </urlset>
