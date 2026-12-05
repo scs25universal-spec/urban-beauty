@@ -943,7 +943,8 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
 </style>
 <a class="wa-btn" href="https://wa.me/34938793175?text=Hola%20Sergi%2C%20quer%C3%ADa%20informaci%C3%B3n%20sobre%20una%20cita" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 938 79 31 75"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.4.7 4.7 1.9 6.6L3 29l6.9-2.1c1.9 1 3.9 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.8-.6-5.4-1.6l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.9 10.1 5.2 16 5.2s10.6 4.8 10.6 10.6S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4.1.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
 
-<!-- Aviso de la ruleta al abrir la web (solo en Navidad, una vez por visita) -->
+<!-- Aviso de la ruleta al abrir la web (solo en Navidad, una vez por visita).
+     1.ª visita sin girar: invitación. Vuelve sin girar: días que quedan. Ya ha girado: recordatorio del premio + compartir. -->
 <style>
 .rp{border:1px solid var(--gold);padding:0;margin:auto;max-width:min(92vw,440px);background:radial-gradient(ellipse at 50% 0%,#2a1a12 0%,var(--ink) 75%);color:var(--cream);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7)}
 .rp::backdrop{background:rgba(8,7,5,.8)}
@@ -958,33 +959,68 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
 .rp .btns{margin-top:24px;display:flex;flex-direction:column;gap:10px}
 .rp .later{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
 .rp .small{font-size:12.5px;margin-top:16px}
+.rp .code{display:inline-block;margin-top:14px;font-weight:500;font-size:19px;letter-spacing:.16em;color:var(--gold);border:1px dashed var(--gold);padding:8px 14px}
+.rp .prize-n{display:block;font-family:var(--display);font-size:clamp(26px,6vw,32px);color:var(--cream);margin-top:10px;line-height:1.15}
+.rp .days{display:inline-block;margin-top:16px;padding:6px 14px;border:1px solid var(--gold);color:var(--gold-soft);font-size:14px;letter-spacing:.08em}
+.rp .share{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:500 13px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:13px 18px;border:1px solid #2f9e62;color:#e9f7ef;background:#1f7a4a}
+.rp .share:hover{background:#25a35f}
 </style>
 <dialog class="rp" id="rp" aria-labelledby="rp-t">
 <div class="in">
 <button type="button" class="x" id="rp-x" aria-label="Cerrar">×</button>
-<div class="gift-ico" aria-hidden="true">🎁</div>
-<p class="eyebrow" style="margin-top:14px">Ruleta de Navidad</p>
-<h2 id="rp-t">Gira la ruleta y <em>llévate un regalo</em></h2>
-<p>Descuentos, masaje capilar, tratamiento… <b>¡o un corte de regalo!</b> Premio seguro para tu próxima cita.</p>
-<div class="btns">
-<a class="btn" href="#ruleta" id="rp-go">Girar la ruleta</a>
-<button type="button" class="later" id="rp-later">Ahora no</button>
-</div>
-<p class="small">Una tirada por persona. Válido hasta el 6 de enero de 2027.</p>
+<div id="rp-body"></div>
 </div>
 </dialog>
 <script>
 (function(){
   var d=document.getElementById('rp');if(!d||!d.showModal)return;
   if(!document.documentElement.classList.contains('xm-on'))return;
-  try{if(JSON.parse(localStorage.getItem('ub-ruleta-2026')||'null'))return;}catch(e){}
-  try{if(sessionStorage.getItem('ub-rp-visto'))return;}catch(e){}
-  function close(){d.close();try{sessionStorage.setItem('ub-rp-visto','1')}catch(e){}}
+  function get(st,k){try{return st.getItem(k)}catch(e){return null}}
+  function set(st,k,v){try{st.setItem(k,v)}catch(e){}}
+  // contar visitas (una por sesión)
+  var visits=parseInt(get(localStorage,'ub-visitas')||'0',10)||0;
+  if(!get(sessionStorage,'ub-sesion')){visits++;set(localStorage,'ub-visitas',String(visits));set(sessionStorage,'ub-sesion','1');}
+  if(get(sessionStorage,'ub-rp-visto'))return;
+  var prize=null;try{prize=JSON.parse(get(localStorage,'ub-ruleta-2026')||'null')}catch(e){}
+  // días hasta el 6 de enero de 2027 incluido (hora de Madrid)
+  var left=Math.ceil((Date.UTC(2027,0,6,23,0,0)-Date.now())/86400000);
+  var daysTxt=left<=1?'¡Hoy es el último día!':'Quedan '+left+' días';
+  var booksy='https://urbanbeautygranollers.booksy.com/';
+  var shareTxt='¡Mira! En Urban Beauty Granollers tienen una ruleta de Navidad y todo el mundo se lleva un regalo 🎁 https://urbanbeautygranollers.es/#ruleta';
+  var share='<a class="share" href="https://wa.me/?text='+encodeURIComponent(shareTxt)+'" target="_blank" rel="noopener">Compártelo con una amiga</a>';
+  var html,goRuleta=false;
+  if(prize&&prize.code){
+    html='<div class="gift-ico" aria-hidden="true">🎁</div><p class="eyebrow" style="margin-top:14px">Hola de nuevo</p>'+
+      '<h2 id="rp-t">Tu premio <em>te está esperando</em></h2>'+
+      '<span class="prize-n"></span><span class="code"></span>'+
+      '<p>Reserva tu cita y enseña este código en el salón antes de empezar. <b>'+daysTxt+'</b> para usarlo.</p>'+
+      '<div class="btns"><a class="btn" href="'+booksy+'" target="_blank" rel="noopener">Reservar mi cita</a>'+share+
+      '<button type="button" class="later" data-close>Ahora no</button></div>';
+  }else if(visits>=2){
+    goRuleta=true;
+    html='<div class="gift-ico" aria-hidden="true">⏳</div><p class="eyebrow" style="margin-top:14px">Ruleta de Navidad</p>'+
+      '<h2 id="rp-t">Todavía no has <em>girado la ruleta</em></h2>'+
+      '<span class="days">'+daysTxt+'</span>'+
+      '<p>Tienes un regalo seguro esperándote: descuento, masaje capilar, tratamiento… <b>¡o un corte de regalo!</b></p>'+
+      '<div class="btns"><a class="btn" href="#ruleta" data-go>Girar ahora</a><button type="button" class="later" data-close>Ahora no</button></div>'+
+      '<p class="small">Una tirada por persona. Válido hasta el 6 de enero de 2027.</p>';
+  }else{
+    goRuleta=true;
+    html='<div class="gift-ico" aria-hidden="true">🎁</div><p class="eyebrow" style="margin-top:14px">Ruleta de Navidad</p>'+
+      '<h2 id="rp-t">Gira la ruleta y <em>llévate un regalo</em></h2>'+
+      '<p>Descuentos, masaje capilar, tratamiento… <b>¡o un corte de regalo!</b> Premio seguro para tu próxima cita.</p>'+
+      '<div class="btns"><a class="btn" href="#ruleta" data-go>Girar la ruleta</a><button type="button" class="later" data-close>Ahora no</button></div>'+
+      '<p class="small">Una tirada por persona. Válido hasta el 6 de enero de 2027.</p>';
+  }
+  var body=document.getElementById('rp-body');body.innerHTML=html;
+  if(prize&&prize.code){body.querySelector('.prize-n').textContent=prize.n;body.querySelector('.code').textContent=prize.code;}
+  function close(){d.close();set(sessionStorage,'ub-rp-visto','1')}
   document.getElementById('rp-x').onclick=close;
-  document.getElementById('rp-later').onclick=close;
-  document.getElementById('rp-go').onclick=function(e){e.preventDefault();close();var r=document.getElementById('ruleta');if(r)r.scrollIntoView({behavior:'smooth'});};
+  [].forEach.call(body.querySelectorAll('[data-close]'),function(b){b.onclick=close});
+  var go=body.querySelector('[data-go]');
+  if(go)go.onclick=function(e){e.preventDefault();close();var r=document.getElementById('ruleta');if(r)r.scrollIntoView({behavior:'smooth'})};
   d.addEventListener('click',function(e){if(e.target===d)close()});
-  d.addEventListener('cancel',function(){try{sessionStorage.setItem('ub-rp-visto','1')}catch(e){}});
+  d.addEventListener('cancel',function(){set(sessionStorage,'ub-rp-visto','1')});
   setTimeout(function(){if(!d.open)d.showModal()},1200);
 })();
 </script>
