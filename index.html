@@ -1025,5 +1025,28 @@ footer .sig{font-family:var(--display);font-style:italic;color:var(--gold);font-
 })();
 </script>
 
+<!-- Estadísticas de visitas sin cookies (GoatCounter) + clics en Reservar, WhatsApp y ruleta -->
+<script data-goatcounter="https://urbanbeauty.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  function ev(name,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title,event:true})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('booksy.com')>-1)ev('clic-reservar-booksy','Clic en Reservar (Booksy)');
+    else if(a.classList.contains('wa-btn'))ev('clic-whatsapp','Clic en WhatsApp');
+    else if(a.classList.contains('share'))ev('clic-compartir-ruleta','Compartir la ruleta por WhatsApp');
+    else if(h.indexOf('tel:')===0)ev('clic-llamar','Clic en el teléfono');
+    else if(h.indexOf('instagram.com')>-1)ev('clic-instagram','Clic en Instagram');
+    else if(h.indexOf('amazon.')>-1)ev('clic-amazon','Clic en recomendados de Amazon');
+    else if(h.indexOf('google.com/maps')>-1)ev('clic-como-llegar','Clic en Cómo llegar');
+    else if(a.id==='spin'&&!a.disabled)ev('ruleta-girada','Ha girado la ruleta');
+    else if(a.hasAttribute('data-go'))ev('aviso-ruleta-ir','Aviso de la ruleta: pulsa Girar');
+  },true);
+  var d=document.getElementById('rp');
+  if(d&&window.MutationObserver){var seen=false;new MutationObserver(function(){if(d.open&&!seen){seen=true;var t=document.getElementById('rp-t');ev('aviso-ruleta-visto','Ve el aviso: '+(t?t.textContent:''))}}).observe(d,{attributes:true,attributeFilter:['open']});}
+})();
+</script>
+
 </body>
 </html>
